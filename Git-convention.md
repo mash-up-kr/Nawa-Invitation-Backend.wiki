@@ -32,12 +32,12 @@ commit article
 
 # Git prefix
 
-[Feat]: 새로운 기능
-[Bug]: 버그 수정
-[Fix]: 버그 수정을 제외한 모든 수정
-[Depend]: 디펜던시 추가
-[Test]: 테스트 코드 관련 커밋
-[Doc]: 문서, 주석, 리드미 작성
+[Feat]: 새로운 기능  
+[Bug]: 버그 수정  
+[Fix]: 버그 수정을 제외한 모든 수정  
+[Depend]: 디펜던시 추가  
+[Test]: 테스트 코드 관련 커밋  
+[Doc]: 문서, 주석, 리드미 작성  
 
 # Git Strategy
 
