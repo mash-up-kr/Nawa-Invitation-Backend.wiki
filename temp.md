@@ -37,6 +37,10 @@
 ### Request
 이미지는 multipart upload를 통해 전송
 
+### Response
+
+응답은 status code로 구분한다.
+
 ## `PATCH` /invitations/invitation-images
 
 ### Description
