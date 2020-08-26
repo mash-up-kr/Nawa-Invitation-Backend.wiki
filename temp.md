@@ -24,13 +24,19 @@
 }
 ```
 
+## `POST` /invitations/invitation-images
+
+### Request
+이미지는 multipart upload를 통해 전송
+
 ## `PATCH` /invitations/invitation-images
 
-### Request body
+### Request
+이미지는 multipart upload를 통해 전송
+#### Request body
 ```javascript
 {
     id:long,
-    imageUrl:string
 }
 ```
 
