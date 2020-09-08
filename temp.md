@@ -36,6 +36,10 @@
 
 ### Request
 이미지는 multipart upload를 통해 전송
+Request body에 templateId를 함께 전송
+{
+    templateId: Long
+}
 
 ### Response
 
