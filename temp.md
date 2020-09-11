@@ -64,18 +64,13 @@ Request body에 templateId를 함께 전송
 
 응답은 status code로 구분한다.
 
-## `DELETE` /invitations/invitation-images
+## `DELETE` /invitations/invitation-images/{id}
 
 ### Description
 
 이미지 삭제 API
 
-### Request body
-```javascript
-{
-    id:long,
-}
-```
+### Request
 
 ### Response
 
