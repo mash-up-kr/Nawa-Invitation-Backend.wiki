@@ -1,4 +1,4 @@
-## `POST` /api/v2/users
+## `POST` /apis/v2/users
 
 ### Description
 
@@ -9,7 +9,7 @@
 deviceIdentifier(기기 고유 번호): string
 ```
 
-## `GET` /api/v2/template-types
+## `GET` /apis/v2/template-types
 
 ### Description
 
@@ -28,19 +28,19 @@ none
 
 ```
 {
-    invitationTypeItemList(템플릿 목록): [
+    invitationTypeItemList(초대장 유형 목록): [
         {
-            templateId: long,
-            typeName: string,
-            typeDescription: string,
-            imageUrl: string,
+            templateId(초대장 유형 고유 번호): long,
+            typeName(초대장 유형 이름): string,
+            typeDescription(초대장 유형 설명): string,
+            imageUrl(초대장 유형 이미지 주소): string,
         }:,
         ...
     ]
 }
 ```
 
-## `POST` /api/v2/invitations
+## `POST` /apis/v2/invitations
 
 ### Description
 
@@ -52,12 +52,73 @@ none
 deviceIdentifier(기기 고유 번호): string
 ```
 
-### Request
+### Multipart upload
+
+초대장에 포함할 이미지들을 multipart upload로 전송한다.
+
+### Request Body
 
 ```
 {
-    
+    templateId(초대장 유형 고유 번호): long,
+    invitationTitle(초대장 제목): string,
+    invitationContents(초대장 내용): string,
+    invitationTime(초대장 시간): LocalDateTime,
+    invitationAddressName(초대장 지번주소): string,
+    invitationRoadAddressName(초대장 도로명 주소): string,
+    invitationPlaceName(초대장 장소명): string,
+    latitude(위도): double,
+    longitude(경도): double,
 }
 ```
 
 ### Response
+
+```
+{
+    invitationHashCode(초대장 하위 경로): string
+}
+```
+
+## `GET` /apis/v2/invitations/{hashcode}
+
+### Description
+
+초대장 정보 조회 API
+
+### Header
+
+```
+deviceIdentifier(기기 고유 번호): string
+```
+
+### Request
+
+none
+
+### Response
+
+```
+{
+    templateBackgroundImageUrl(배경이 포함된 초대장 유형 이미지 경로): string,
+    templateTypeDescription(초대장 유형 설명): string,
+    invitationTitle(초대장 제목): string,
+    invitationContents(초대장 내용): string,
+    invitationTime(초대장 시간): LocalDateTime,
+    invitationPlaceName(초대장 장소명): string,
+    mapInfo(지도 정보): {
+        invitationAddressName(초대장 지번주소): string,
+        invitationRoadAddressName(초대장 도로명 주소): string,
+        latitude(위도): double,
+        longitude(경도): double,
+    },
+    invitationImages(초대장에 등록된 이미지들): [
+        {
+            id(이미지 고유값): long,
+            imageUrl(이미지 경로): string
+        },
+        ...
+    ]
+}
+`
+``
