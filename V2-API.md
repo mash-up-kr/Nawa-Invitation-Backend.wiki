@@ -55,6 +55,8 @@ deviceIdentifier(기기 고유 번호): string
 ### Multipart upload
 
 초대장에 포함할 이미지들을 multipart upload로 전송한다.
+이 때, 이미지들의 키값(name)은 files이다.
+
 
 ### Request Body
 
