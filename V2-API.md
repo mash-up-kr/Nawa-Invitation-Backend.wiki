@@ -34,6 +34,8 @@ none
             typeName(초대장 유형 이름): string,
             typeDescription(초대장 유형 설명): string,
             imageUrl(초대장 유형 이미지 주소): string,
+            isExistInvitation(기존에 제작한 초대장 존재 여부): boolean,
+            invitationHashCode(기존에 제작한 초대장 해시코드): String,
         }:,
         ...
     ]
