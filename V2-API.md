@@ -126,5 +126,37 @@ none
         ...
     ]
 }
-`
-``
+```
+
+## `GET` /apis/v2/invitations/{hashcode}/comments
+
+### Description
+
+{hashcode}에 해당하는 초대장의 댓글들을 불러오는 API
+
+### Response
+
+```
+{
+    comments: [
+        {
+            userName: 이름(String)
+            createdAt: 작성시간(LocalDateTime)
+            content: 내용(String)
+        },...
+    ]
+}
+```
+
+## `POST` /apis/v2/invitations/{hashcode}/comments
+
+### Description
+
+{hashcode}에 대해당하는 초대장에 댓글을 추가하는 API
+
+### Request
+
+```
+userName: 이름(String)
+content: 내용(String)
+```
