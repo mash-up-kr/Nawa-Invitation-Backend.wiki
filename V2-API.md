@@ -140,6 +140,7 @@ none
 {
     comments: [
         {
+            id: 댓글고유값(Long)
             userName: 이름(String)
             createdAt: 작성시간(LocalDateTime)
             content: 내용(String)
